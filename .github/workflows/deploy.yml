@@ -1,7 +1,5 @@
 name: Build and deploy portfolio
 on:
-  push:
-    branches: [master]
   workflow_dispatch:
 permissions:
   contents: read

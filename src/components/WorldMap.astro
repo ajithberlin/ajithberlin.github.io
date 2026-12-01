@@ -1,0 +1,29 @@
+---
+import { viewport, waypoints } from '../data/world';
+---
+<div class="world" data-world-map>
+  <canvas
+    width={viewport.width}
+    height={viewport.height}
+    tabindex="-1"
+    aria-label="Playable portfolio map"
+    aria-describedby="map-controls"
+    aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight W A S D"
+  ></canvas>
+
+  {waypoints.map(({ id, label, color }) => (
+    <a class:list={['world-marker', color]} href={'#' + id} data-waypoint={id}><span>{label}</span></a>
+  ))}
+
+  <p class="world-hint wrap" id="map-controls">
+    <span class="keys">Click a portal, or focus the map and walk with the arrow keys or WASD.</span>
+    <span class="tap">Tap a portal to walk there.</span>
+  </p>
+</div>
+
+<script>
+  import { mountPortfolioMap } from '../scripts/portfolio-map';
+
+  const map = document.querySelector<HTMLElement>('[data-world-map]');
+  if (map) mountPortfolioMap(map);
+</script>

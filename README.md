@@ -1,49 +1,37 @@
-# Ajith Berlin · A curious mind. A builder at heart.
+# Ajith Berlin’s portfolio
 
-[Visit the portfolio](https://ajithberlin.github.io) · [AlphBerlin](https://github.com/AlphBerlin) · [Bytamilan](https://github.com/bytamilan)
+[Visit the portfolio](https://ajithberlin.github.io/) · [AlphBerlin on GitHub](https://github.com/AlphBerlin/)
 
-A personal portfolio and public repository explorer, built with **Astro** and TypeScript. It brings together creative products, on-device AI, and community projects across `ajithberlin`, `AlphBerlin`, and `bytamilan`.
-
-## Features
-
-- Responsive editorial design, custom project illustrations, and persistent light/dark themes.
-- Featured LangCity, Bixel, and Local AI Kit projects, plus a Bytamilan community section.
-- Search, account and language filters, sorting, and optional forks/archived repositories.
-- Repository cards rendered into HTML, so content remains available without JavaScript.
-- Daily GitHub data refresh, semantic HTML, keyboard navigation, reduced-motion support, social preview, sitemap, and a custom 404.
+A static Astro portfolio featuring enterprise identity work, on-device AI, and interactive products including LangCity, OpenBixel, and Local AI Kit. The homepage opens on a full-width isometric map. Walk with the arrow keys or WASD, or tap a portal to travel directly to its section. Show navigation pauses the map and reveals the standard links. The links also appear below the hero and when motion is reduced or the map is unavailable. Experience details expand in place, and Skill Serpent previews the full skills and interests catalog through autoplay, keyboard, or touch controls.
 
 ## Local development
 
-Requires Node.js 24 (Node 22.12+ supported).
+Requires Node.js 22.12 or later. GitHub Actions uses Node.js 24.
 
 ```sh
 npm ci
 npm run dev
-```
-
-```sh
 npm test
 npm run build
-npm run preview
 ```
 
-`npm run sync` refreshes public repository metadata. Set `GITHUB_TOKEN` in your local environment for higher API limits; never commit it. The site builds offline from `src/data/repos.json` when you do not run sync. A failed refresh leaves that snapshot untouched and fails the deployment, preserving the previously deployed site.
+Use `npm run preview` to serve the production build locally. The optional `npm run sync` refreshes the checked-in public repository snapshot. Set `GITHUB_TOKEN` in your local environment if you need higher API limits.
 
 ## GitHub Pages deployment
 
-In **Settings → Pages → Build and deployment → Source**, select **GitHub Actions** once. The `Build and deploy portfolio` workflow builds and deploys on pushes to `master`, daily at 01:17 UTC, and manual dispatch. Pull requests run tests and build without deployment. No custom token or hosting service is required.
+Set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. To publish, open **Actions → Build and deploy portfolio → Run workflow** and select `master`. The workflow runs by manual dispatch and deploys from `master`.
 
-The site is configured for `https://ajithberlin.github.io/` with no repository base path. For a custom domain, update `site` in `astro.config.mjs`, canonical metadata, robots/sitemap, and the Pages custom-domain setting together.
+The production site uses `https://ajithberlin.github.io/`. For a custom domain, update `site` in `astro.config.mjs`, the URLs in `public/robots.txt` and `public/sitemap.xml`, and the GitHub Pages domain setting.
 
 ## Edit content
 
 | Content | File |
 | --- | --- |
-| Profile, featured projects, contact, community | `src/pages/index.astro` |
-| Design, responsiveness, theme | `src/styles/global.css` |
-| Public repository snapshot | `src/data/repos.json` |
-| Account list, safe data refresh | `scripts/sync-github.mjs` |
+| Homepage content and search metadata | `src/pages/index.astro` |
+| Visual design and responsive layout | `src/styles/global.css` |
+| Project imagery | `public/images/` |
+| Résumé details and skills catalog | `src/data/resume.ts` |
+| Downloadable résumé | `public/Ajith_Berlin_Resume.pdf`, `public/resume.pdf` |
+| Animated map sprites | `public/sprites/` |
+| Social sharing image | `public/social.png` |
 | Build and deployment | `.github/workflows/deploy.yml` |
-| Social preview | `public/social.svg`, `public/social.png` |
-
-The repository explorer includes public projects from all three accounts and labels forks separately. Private repositories are excluded explicitly, even when a token can access them. This repository deploys the portfolio website; GitHub's special profile README lives in the separate `ajithberlin/ajithberlin` repository.

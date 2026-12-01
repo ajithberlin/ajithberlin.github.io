@@ -1,0 +1,58 @@
+---
+import { certification, experience, langCityHighlights } from '../data/resume';
+---
+<section class="content-section experience" id="experience" tabindex="-1" aria-labelledby="experience-heading">
+  <div class="section-heading">
+    <h2 id="experience-heading"><span class="section-gem mint" aria-hidden="true"></span>Experience</h2>
+    <p class="credential">{certification}</p>
+  </div>
+  <ol class="experience-list">
+    {experience.map((item) => (
+      <li>
+        <div class="experience-company">
+          <h3>{item.company}</h3>
+          <p>{item.role}</p>
+        </div>
+        <div class="experience-period">
+          <p>{item.period}</p>
+          <p class="experience-location">{item.location}</p>
+        </div>
+        <p class="experience-description">{item.description}</p>
+        <details class="experience-more">
+          <summary class="detail-toggle">
+            <span class="when-closed">Load more</span>
+            <span class="when-open">Show less</span>
+            <span class="visually-hidden"> about {item.company}</span>
+          </summary>
+          <ul class="experience-highlights">
+            {item.highlights.map(({ title, detail }) => (
+              <li><strong>{title}</strong><p>{detail}</p></li>
+            ))}
+          </ul>
+        </details>
+      </li>
+    ))}
+  </ol>
+
+  <div class="experience-extras">
+    <details>
+      <summary class="detail-toggle">
+        <span><strong>LangCity engineering</strong><small>Independent production AI product</small></span>
+      </summary>
+      <ul class="experience-highlights">
+        {langCityHighlights.map(({ title, detail }) => (
+          <li><strong>{title}</strong><p>{detail}</p></li>
+        ))}
+      </ul>
+    </details>
+    <details>
+      <summary class="detail-toggle">
+        <span><strong>Education</strong><small>Anna University, Chennai</small></span>
+      </summary>
+      <div class="education-detail">
+        <strong>B.Tech (Honours)</strong>
+        <p>Faculty of Technology, 2016–2020. CGPA 8.42.</p>
+      </div>
+    </details>
+  </div>
+</section>
